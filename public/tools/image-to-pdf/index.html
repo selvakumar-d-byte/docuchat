@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image to PDF - DocuChat</title>
+<meta name="description" content="Convert JPG and PNG images into a PDF online for free.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7faf8;
+  color: #172b22;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #e5eee8;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #15945b;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back {
+  color: #15945b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e3eee7;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 10px 35px rgba(20,80,45,.06);
+}
+
+h1 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #68776e;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.upload {
+  display: block;
+  padding: 35px 15px;
+  text-align: center;
+  border: 2px dashed #9bd5b5;
+  border-radius: 14px;
+  background: #f5fbf7;
+  cursor: pointer;
+}
+
+.upload strong {
+  display: block;
+  color: #15945b;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.upload span {
+  color: #75847b;
+  font-size: 13px;
+}
+
+input[type=file] {
+  display: none;
+}
+
+#imageList {
+  margin: 22px 0;
+}
+
+.image-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7faf8;
+  border: 1px solid #e5eee8;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.image-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.image-name {
+  flex: 1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.image-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.image-actions button {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+button {
+  border: none;
+  background: #15945b;
+  color: white;
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #107849;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.remove {
+  background: #dc5555;
+}
+
+.remove:hover {
+  background: #b93636;
+}
+
+#convertBtn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#status {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  color: #75847b;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media(max-width:600px) {
+  main {
+    margin: 25px auto;
+  }
+
+  .card {
+    padding: 22px 15px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .image-item {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="/" class="logo">DocuChat</a>
+  <a href="/tools/" class="back">← All PDF Tools</a>
+</header>
+
+<main>
+<div class="card">
+
+<h1>Image to PDF</h1>
+
+<p class="description">
+Convert your JPG and PNG images into one PDF document.
+Upload multiple images and arrange their order.
+</p>
+
+<label class="upload" for="imageInput">
+  <strong>＋ Choose Images</strong>
+  <span>Select JPG or PNG images (maximum 20 images)</span>
+</label>
+
+<input
+  type="file"
+  id="imageInput"
+  accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+  multiple
+>
+
+<div id="imageList"></div>
+
+<button id="convertBtn" disabled>
+Convert Images to PDF
+</button>
+
+<p id="status"></p>
+
+<p class="info">
+Each image will be placed on a separate A4 PDF page.
+Maximum 20 images, 20 MB per image.
+</p>
+
+</div>
+</main>
+
+<script>
+const imageInput = document.getElementById('imageInput');
+const imageList = document.getElementById('imageList');
+const convertBtn = document.getElementById('convertBtn');
+const status = document.getElementById('status');
+
+let images = [];
+
+imageInput.addEventListener('change', () => {
+  const selected = Array.from(imageInput.files);
+
+  if (images.length + selected.length > 20) {
+    status.style.color = '#dc2626';
+    status.textContent = 'Maximum 20 images allowed.';
+    imageInput.value = '';
+    return;
+  }
+
+  for (const file of selected) {
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      status.style.color = '#dc2626';
+      status.textContent = 'Only JPG and PNG images are supported.';
+      continue;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      status.style.color = '#dc2626';
+      status.textContent = file.name + ' is larger than 20 MB.';
+      continue;
+    }
+
+    images.push(file);
+  }
+
+  imageInput.value = '';
+  renderImages();
+});
+
+function renderImages() {
+  imageList.innerHTML = '';
+
+  images.forEach((file, index) => {
+    const item = document.createElement('div');
+    item.className = 'image-item';
+
+    const preview = document.createElement('img');
+    preview.src = URL.createObjectURL(file);
+    preview.alt = file.name;
+
+    const name = document.createElement('span');
+    name.className = 'image-name';
+    name.textContent = (index + 1) + '. ' + file.name;
+
+    const actions = document.createElement('div');
+    actions.className = 'image-actions';
+
+    const up = document.createElement('button');
+    up.textContent = '↑';
+    up.type = 'button';
+    up.disabled = index === 0;
+    up.addEventListener('click', () => moveImage(index, -1));
+
+    const down = document.createElement('button');
+    down.textContent = '↓';
+    down.type = 'button';
+    down.disabled = index === images.length - 1;
+    down.addEventListener('click', () => moveImage(index, 1));
+
+    const remove = document.createElement('button');
+    remove.textContent = '✕';
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.addEventListener('click', () => {
+      images.splice(index, 1);
+      renderImages();
+    });
+
+    actions.append(up, down, remove);
+    item.append(preview, name, actions);
+    imageList.appendChild(item);
+  });
+
+  convertBtn.disabled = images.length === 0;
+}
+
+function moveImage(index, direction) {
+  const newIndex = index + direction;
+
+  if (newIndex < 0 || newIndex >= images.length) return;
+
+  [images[index], images[newIndex]] =
+    [images[newIndex], images[index]];
+
+  renderImages();
+}
+
+convertBtn.addEventListener('click', async () => {
+  if (!images.length) return;
+
+  const formData = new FormData();
+
+  images.forEach(file => {
+    formData.append('images', file);
+  });
+
+  convertBtn.disabled = true;
+  convertBtn.textContent = 'Creating PDF...';
+
+  status.style.color = '#15945b';
+  status.textContent = 'Please wait. Creating your PDF...';
+
+  try {
+    const response = await fetch('/api/image-to-pdf', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      let message = 'PDF creation failed.';
+
+      try {
+        const data = await response.json();
+        message = data.message || message;
+      } catch {}
+
+      throw new Error(message);
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.size) {
+      throw new Error('Downloaded PDF is empty.');
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'images-to-pdf.pdf';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    status.style.color = '#15945b';
+    status.textContent = 'Success! Your PDF has been downloaded.';
+
+  } catch (error) {
+    status.style.color = '#dc2626';
+    status.textContent = error.message || 'Something went wrong.';
+  } finally {
+    convertBtn.disabled = images.length === 0;
+    convertBtn.textContent = 'Convert Images to PDF';
+  }
+});
+</script>
+
+</body>
+</html>

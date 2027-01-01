@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress PDF Online - DocuChat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7faf8;
+      color: #17251d;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e5eee8;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #159653;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #37483d;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 55px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #718077;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e3ece6;
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 8px 30px rgba(20, 60, 35, 0.05);
+      text-align: left;
+    }
+
+    .upload {
+      display: block;
+      border: 2px dashed #a8d8ba;
+      border-radius: 12px;
+      padding: 35px 15px;
+      text-align: center;
+      background: #f8fcf9;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .upload strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .upload small {
+      color: #7a8980;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-name {
+      margin-top: 15px;
+      color: #168b4e;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .quality-title {
+      margin: 25px 0 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .quality {
+      border: 1px solid #dce8df;
+      background: white;
+      border-radius: 9px;
+      padding: 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .quality:has(input:checked) {
+      border-color: #159653;
+      background: #f5fbf7;
+    }
+
+    .quality input {
+      margin-top: 3px;
+      accent-color: #159653;
+    }
+
+    .quality strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .quality small {
+      color: #78867d;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      background: #159653;
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #107b42;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #status {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .success { color: #128447; }
+    .error { color: #d13e3e; }
+    .info { color: #64746a; }
+
+    footer {
+      text-align: center;
+      color: #849087;
+      font-size: 13px;
+      padding: 30px 15px;
+    }
+
+    @media (max-width: 500px) {
+      header { padding: 16px 5%; }
+      nav a { margin-left: 10px; }
+      h1 { font-size: 28px; }
+      .panel { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="/">DocuChat</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/tools/">PDF Tools</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Compress PDF</h1>
+    <p class="subtitle">
+      Reduce your PDF file size and make it easier to upload, share and store.
+    </p>
+
+    <div class="panel">
+      <label class="upload" for="pdfFile">
+        <div class="upload-icon">📄</div>
+        <strong>Choose your PDF file</strong>
+        <small>Click here to browse · Maximum 20 MB</small>
+        <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+      </label>
+
+      <div class="file-name" id="fileName">No PDF selected</div>
+
+      <div class="quality-title">Compression quality</div>
+
+      <label class="quality">
+        <input type="radio" name="quality" value="ebook" checked>
+        <span>
+          <strong>Recommended compression</strong>
+          <small>Balanced file size and document quality.</small>
+        </span>
+      </label>
+
+      <label class="quality">
+        <input type="radio" name="quality" value="screen">
+        <span>
+          <strong>Smaller file size</strong>
+          <small>Higher compression. Images may lose quality.</small>
+        </span>
+      </label>
+
+      <button id="compressBtn" type="button">
+        Compress PDF & Download
+      </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 DocuChat. All rights reserved.
+  </footer>
+
+  <script>
+    const pdfFile = document.getElementById('pdfFile');
+    const fileName = document.getElementById('fileName');
+    const compressBtn = document.getElementById('compressBtn');
+    const status = document.getElementById('status');
+
+    pdfFile.addEventListener('change', () => {
+      const file = pdfFile.files[0];
+
+      status.textContent = '';
+      status.className = '';
+
+      if (!file) {
+        fileName.textContent = 'No PDF selected';
+        return;
+      }
+
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        status.textContent = 'Please select a PDF file.';
+        status.className = 'error';
+        pdfFile.value = '';
+        fileName.textContent = 'No PDF selected';
+        return;
+      }
+
+      if (file.size > 20 * 1024 * 1024) {
+        status.textContent = 'File must be smaller than 20 MB.';
+        status.className = 'error';
+        pdfFile.value = '';
+        fileName.textContent = 'No PDF selected';
+        return;
+      }
+
+      fileName.textContent =
+        file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+    });
+
+    compressBtn.addEventListener('click', async () => {
+      const file = pdfFile.files[0];
+
+      status.textContent = '';
+      status.className = '';
+
+      if (!file) {
+        status.textContent = 'Please select a PDF file.';
+        status.className = 'error';
+        return;
+      }
+
+      const quality = document.querySelector(
+        'input[name="quality"]:checked'
+      ).value;
+
+      compressBtn.disabled = true;
+      compressBtn.textContent = 'Compressing PDF...';
+      status.textContent = 'Please wait. Compression may take a moment.';
+      status.className = 'info';
+
+      try {
+        const formData = new FormData();
+        formData.append('pdf', file);
+        formData.append('quality', quality);
+
+        const response = await fetch('/api/compress-pdf', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          let message = 'Compression failed.';
+
+          try {
+            const result = await response.json();
+            message = result.message || message;
+          } catch {}
+
+          throw new Error(message);
+        }
+
+        const blob = await response.blob();
+        const newSize = blob.size;
+        const oldSize = file.size;
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.download = 'compressed.pdf';
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        const difference = oldSize - newSize;
+
+        if (difference > 0) {
+          const percent = ((difference / oldSize) * 100).toFixed(1);
+
+          status.textContent =
+            'Success! Original: ' +
+            (oldSize / 1024 / 1024).toFixed(2) +
+            ' MB. Compressed: ' +
+            (newSize / 1024 / 1024).toFixed(2) +
+            ' MB. Reduced by ' + percent + '%.';
+
+        } else {
+          status.textContent =
+            'Your PDF was processed, but the output is not smaller. ' +
+            'The downloaded file may be similar in size or larger.';
+        }
+
+        status.className = 'success';
+
+      } catch (error) {
+        status.textContent = error.message || 'Something went wrong.';
+        status.className = 'error';
+
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.textContent = 'Compress PDF & Download';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge PDF Online Free - DocuChat</title>
+<meta name="description" content="Merge multiple PDF files into one PDF document for free with DocuChat.">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7faf8;
+  color: #17352c;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #e5eee9;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #078451;
+  font-size: 23px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a {
+  color: #40554c;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+main {
+  max-width: 760px;
+  margin: 65px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718078;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.upload-box {
+  background: white;
+  border: 2px dashed #a8cdb8;
+  border-radius: 16px;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.upload-box p {
+  color: #718078;
+  margin: 12px 0 20px;
+}
+
+button, .select-btn {
+  border: none;
+  background: #078451;
+  color: white;
+  padding: 13px 23px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:hover, .select-btn:hover {
+  background: #056b41;
+}
+
+#fileInput { display: none; }
+
+.file-section {
+  margin-top: 25px;
+  display: none;
+}
+
+.file-section h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e4eee8;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.file-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.file-size {
+  color: #849089;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.file-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.small-btn {
+  padding: 8px 10px;
+  font-size: 12px;
+  background: #e8f5ed;
+  color: #087b50;
+}
+
+.remove-btn {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.merge-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  font-size: 16px;
+}
+
+.merge-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #849089;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  h1 { font-size: 29px; }
+  header { padding: 18px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="/" class="logo">DocuChat.</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/tools/">PDF Tools</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Merge PDF Files</h1>
+
+  <p class="subtitle">
+    Combine multiple PDF documents into one file.
+    Select your PDFs, arrange their order and merge them.
+  </p>
+
+  <div class="upload-box">
+    <div class="upload-icon">📄</div>
+    <h2>Select PDF files</h2>
+    <p>Choose at least 2 PDF files. Maximum 10 files.</p>
+
+    <label for="fileInput" class="select-btn">
+      Choose PDF Files
+    </label>
+
+    <input
+      type="file"
+      id="fileInput"
+      accept=".pdf,application/pdf"
+      multiple
+    >
+  </div>
+
+  <section class="file-section" id="fileSection">
+    <h2>Selected PDF files</h2>
+
+    <div id="fileList"></div>
+
+    <label for="fileInput" class="select-btn">
+      + Add More PDFs
+    </label>
+
+    <button class="merge-btn" id="mergeBtn" disabled>
+      Merge PDF Files
+    </button>
+  </section>
+
+  <div class="status" id="status"></div>
+</main>
+
+<footer>
+  © 2026 DocuChat. All rights reserved.
+</footer>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const fileList = document.getElementById('fileList');
+const fileSection = document.getElementById('fileSection');
+const mergeBtn = document.getElementById('mergeBtn');
+const statusBox = document.getElementById('status');
+
+let selectedFiles = [];
+
+function formatSize(bytes) {
+  return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+}
+
+function renderFiles() {
+  fileList.innerHTML = '';
+
+  selectedFiles.forEach((file, index) => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+
+    const info = document.createElement('div');
+    info.className = 'file-info';
+
+    const name = document.createElement('div');
+    name.className = 'file-name';
+    name.textContent = '📄 ' + file.name;
+
+    const size = document.createElement('div');
+    size.className = 'file-size';
+    size.textContent = formatSize(file.size);
+
+    info.append(name, size);
+
+    const actions = document.createElement('div');
+    actions.className = 'file-actions';
+
+    const up = document.createElement('button');
+    up.className = 'small-btn';
+    up.textContent = '↑';
+    up.title = 'Move up';
+    up.disabled = index === 0;
+    up.onclick = () => moveFile(index, -1);
+
+    const down = document.createElement('button');
+    down.className = 'small-btn';
+    down.textContent = '↓';
+    down.title = 'Move down';
+    down.disabled = index === selectedFiles.length - 1;
+    down.onclick = () => moveFile(index, 1);
+
+    const remove = document.createElement('button');
+    remove.className = 'small-btn remove-btn';
+    remove.textContent = '✕';
+    remove.title = 'Remove file';
+    remove.onclick = () => {
+      selectedFiles.splice(index, 1);
+      renderFiles();
+    };
+
+    actions.append(up, down, remove);
+    item.append(info, actions);
+    fileList.appendChild(item);
+  });
+
+  fileSection.style.display =
+    selectedFiles.length ? 'block' : 'none';
+
+  mergeBtn.disabled = selectedFiles.length < 2;
+}
+
+function moveFile(index, direction) {
+  const newIndex = index + direction;
+
+  if (newIndex < 0 || newIndex >= selectedFiles.length) return;
+
+  [selectedFiles[index], selectedFiles[newIndex]] =
+    [selectedFiles[newIndex], selectedFiles[index]];
+
+  renderFiles();
+}
+
+fileInput.addEventListener('change', () => {
+  const incoming = Array.from(fileInput.files);
+
+  for (const file of incoming) {
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      statusBox.textContent = 'Please select PDF files only.';
+      continue;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      statusBox.textContent =
+        file.name + ' exceeds the 20 MB file limit.';
+      continue;
+    }
+
+    if (selectedFiles.length >= 10) {
+      statusBox.textContent = 'Maximum 10 PDF files allowed.';
+      break;
+    }
+
+    selectedFiles.push(file);
+  }
+
+  fileInput.value = '';
+  renderFiles();
+});
+
+mergeBtn.addEventListener('click', async () => {
+  if (selectedFiles.length < 2) return;
+
+  const formData = new FormData();
+
+  selectedFiles.forEach(file => {
+    formData.append('pdfs', file);
+  });
+
+  mergeBtn.disabled = true;
+  mergeBtn.textContent = 'Merging PDFs...';
+  statusBox.textContent = 'Please wait while your PDFs are merged.';
+
+  try {
+    const response = await fetch('/api/merge-pdf', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || 'Merge failed.');
+    }
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'merged-document.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    statusBox.textContent = '✓ PDF merged successfully! Download started.';
+
+  } catch (error) {
+    statusBox.textContent = 'Error: ' + error.message;
+  } finally {
+    mergeBtn.disabled = selectedFiles.length < 2;
+    mergeBtn.textContent = 'Merge PDF Files';
+  }
+});
+</script>
+
+</body>
+</html>

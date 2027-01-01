@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free PDF Tools - DocuChat</title>
+  <meta name="description" content="Free online PDF tools. Chat with PDF, merge, split and compress PDF files easily.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8faf9;
+      color: #17352c;
+    }
+
+    header {
+      height: 75px;
+      background: white;
+      border-bottom: 1px solid #e5eee9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #087b50;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #40554c;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #078451;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 18px;
+      background: #e2f6eb;
+      color: #087b50;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #17352c;
+    }
+
+    .hero p {
+      color: #718078;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .tools {
+      max-width: 1050px;
+      margin: 20px auto 80px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tool-card {
+      background: white;
+      padding: 28px;
+      border: 1px solid #e4eee8;
+      border-radius: 15px;
+      transition: 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(20, 70, 45, 0.08);
+      border-color: #a9d9bd;
+    }
+
+    .tool-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e7f7ee;
+      border-radius: 12px;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .tool-card h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .tool-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #78857e;
+      min-height: 45px;
+      margin-bottom: 20px;
+    }
+
+    .tool-card a {
+      display: inline-block;
+      text-decoration: none;
+      background: #078451;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .tool-card a:hover {
+      background: #056b41;
+    }
+
+    .coming {
+      background: #eef2ef !important;
+      color: #718078 !important;
+      cursor: default;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: white;
+      border-top: 1px solid #e5eee9;
+      color: #849089;
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      .tools {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      header {
+        padding: 0 5%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .tools {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="/" class="logo">DocuChat.</a>
+
+    <nav>
+      <a href="/">Home</a>
+      <a href="/tools">PDF Tools</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="tag">✦ All-in-One PDF Workspace</div>
+
+    <h1>Free Online PDF Tools</h1>
+
+    <p>
+      Everything you need to work with PDF documents.
+      Chat, merge, split and manage your PDF files
+      in one simple workspace.
+    </p>
+  </section>
+
+  <section class="tools">
+
+    <div class="tool-card">
+      <div class="tool-icon">💬</div>
+      <h2>Chat with PDF</h2>
+      <p>Upload your PDF and ask questions. Get answers from your document.</p>
+      <a href="/">Start Chatting →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🔗</div>
+      <h2>Merge PDF</h2>
+      <p>Combine multiple PDF documents into one file easily.</p>
+      <a href="/tools/merge/">Merge PDF</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">✂️</div>
+      <h2>Split PDF</h2>
+      <p>Separate selected pages from your PDF document.</p>
+      <a href="/tools/split/">Split PDF</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📦</div>
+      <h2>Compress PDF</h2>
+      <p>Reduce PDF file size while maintaining document quality.</p>
+      <a href="/tools/compress/">Compress PDF</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🖼️</div>
+      <h2>PDF to Image</h2>
+      <p>Convert PDF pages into image files.</p>
+      <a href="/tools/pdf-to-image/">PDF to Image</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📄</div>
+      <h2>Image to PDF</h2>
+      <p>Convert your images into a single PDF document.</p>
+      <a href="/tools/image-to-pdf/">Image to PDF</a>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 DocuChat. All rights reserved.
+  </footer>
+
+</body>
+</html>

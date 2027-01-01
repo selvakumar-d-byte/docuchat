@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Image - DocuChat</title>
+  <meta name="description" content="Convert PDF pages into high-quality PNG images online for free.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7faf8;
+      color: #172b22;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e5eee8;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #15945b;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    header a.back {
+      color: #15945b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e3eee7;
+      border-radius: 18px;
+      padding: 38px;
+      box-shadow: 0 10px 35px rgba(20, 80, 45, 0.06);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: #68776e;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* FIXED UPLOAD BOX */
+    .upload-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      width: 100%;
+      min-height: 180px;
+      padding: 25px 15px;
+
+      border: 2px dashed #9bd5b5;
+      background: #f5fbf7;
+      border-radius: 14px;
+
+      cursor: pointer;
+      text-align: center;
+      margin-bottom: 22px;
+      transition: 0.2s;
+    }
+
+    .upload-area:hover {
+      background: #effaf2;
+      border-color: #15945b;
+    }
+
+    .upload-area strong {
+      display: block;
+      color: #15945b;
+      margin-bottom: 9px;
+      font-size: 17px;
+    }
+
+    .upload-area span {
+      color: #75847b;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #fileName {
+      font-size: 14px;
+      color: #15945b;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    button {
+      border: none;
+      background: #15945b;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #107849;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .info {
+      margin-top: 25px;
+      color: #75847b;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 30px auto;
+      }
+
+      .card {
+        padding: 25px 18px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .upload-area {
+        min-height: 155px;
+        padding: 20px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="/" class="logo">DocuChat</a>
+  <a href="/tools/" class="back">← All PDF Tools</a>
+</header>
+
+<main>
+  <div class="card">
+
+    <div class="icon">🖼️</div>
+
+    <h1>PDF to Image</h1>
+
+    <p class="description">
+      Convert every page of your PDF into a high-quality PNG image.
+      Download all images together in a ZIP file.
+    </p>
+
+    <!-- FIXED UPLOAD BOX -->
+    <label class="upload-area" for="pdfFile">
+
+      <strong>Choose PDF File</strong>
+
+      <span>
+        Click here to select your PDF (maximum 20 MB)
+      </span>
+
+      <div id="fileName">No file selected</div>
+
+    </label>
+
+    <input
+      type="file"
+      id="pdfFile"
+      accept=".pdf,application/pdf"
+    >
+
+    <button id="convertBtn" type="button">
+      Convert PDF to Images
+    </button>
+
+    <p id="status"></p>
+
+    <p class="info">
+      All PDF pages will be converted into PNG images at 150 DPI.
+      Your converted images will be downloaded as a ZIP file.
+    </p>
+
+  </div>
+</main>
+
+<script>
+  const pdfFile = document.getElementById('pdfFile');
+  const fileName = document.getElementById('fileName');
+  const convertBtn = document.getElementById('convertBtn');
+  const status = document.getElementById('status');
+
+  pdfFile.addEventListener('change', () => {
+    const file = pdfFile.files[0];
+
+    status.textContent = '';
+
+    if (!file) {
+      fileName.textContent = 'No file selected';
+      return;
+    }
+
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      status.style.color = '#dc2626';
+      status.textContent = 'Please choose a PDF file.';
+      pdfFile.value = '';
+      fileName.textContent = 'No file selected';
+      return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      status.style.color = '#dc2626';
+      status.textContent = 'PDF must be smaller than 20 MB.';
+      pdfFile.value = '';
+      fileName.textContent = 'No file selected';
+      return;
+    }
+
+    fileName.textContent = file.name;
+  });
+
+  convertBtn.addEventListener('click', async () => {
+    const file = pdfFile.files[0];
+
+    if (!file) {
+      status.style.color = '#dc2626';
+      status.textContent = 'Please choose a PDF file first.';
+      return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      status.style.color = '#dc2626';
+      status.textContent = 'PDF must be smaller than 20 MB.';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('pdf', file);
+
+    convertBtn.disabled = true;
+    convertBtn.textContent = 'Converting...';
+
+    status.style.color = '#15945b';
+    status.textContent =
+      'Please wait. Converting PDF pages into images...';
+
+    try {
+      const response = await fetch('/api/pdf-to-image', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        let message = 'PDF conversion failed.';
+
+        try {
+          const data = await response.json();
+          message = data.message || message;
+        } catch {}
+
+        throw new Error(message);
+      }
+
+      const blob = await response.blob();
+
+      if (!blob.size) {
+        throw new Error('The converted file is empty.');
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'pdf-images.zip';
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      status.style.color = '#15945b';
+      status.textContent =
+        'Success! Your images ZIP file has been downloaded.';
+
+    } catch (error) {
+      status.style.color = '#dc2626';
+      status.textContent =
+        error.message || 'Something went wrong.';
+
+    } finally {
+      convertBtn.disabled = false;
+      convertBtn.textContent = 'Convert PDF to Images';
+    }
+  });
+</script>
+
+</body>
+</html>
