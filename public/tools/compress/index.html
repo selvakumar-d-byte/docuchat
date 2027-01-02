@@ -203,9 +203,41 @@
 
         footer {
             text-align: center;
-            color: #849087;
             font-size: 13px;
             padding: 30px 15px;
+        }
+
+        /* Accessibility contrast fixes */
+
+        body {
+            color: #30483c;
+        }
+
+        .subtitle,
+        .upload small,
+        .file-name,
+        .quality small,
+        footer {
+            color: #52645a;
+        }
+
+        .upload,
+        .quality {
+            color: #30483c;
+        }
+
+        .upload strong {
+            color: #17251d;
+        }
+
+        #compressBtn {
+            background-color: #14532d;
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
         }
 
         @media (max-width: 500px) {
